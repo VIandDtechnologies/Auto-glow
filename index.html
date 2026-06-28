@@ -73,14 +73,14 @@ input,select,textarea{font-family:inherit}
 .nav-hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
 /* ===== HERO ===== */
-.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero{position:relative;min-height:100vh;height:auto;padding:8rem 2rem 4rem;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.35) contrast(1.1)}
 .hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(5,5,5,0.7) 70%,rgba(5,5,5,0.95) 100%);z-index:1}
 .hero-canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
-.hero-car{position:absolute;z-index:3;bottom:10%;left:50%;transform:translateX(-50%);width:min(700px,85vw);transition:filter 2s var(--ease)}
+.hero-car{position:absolute;z-index:3;bottom:2%;left:50%;transform:translateX(-50%);width:min(700px,90vw);transition:filter 2s var(--ease)}
 .hero-car img{width:100%;height:auto;filter:drop-shadow(0 20px 60px rgba(0,102,255,0.2))}
-.hero-content{position:relative;z-index:4;text-align:center;max-width:900px;padding:0 2rem;margin-top:-5vh}
+.hero-content{position:relative;z-index:4;text-align:center;max-width:900px;padding:0 1rem;margin-bottom:15vh}
 .hero-badge{display:inline-flex;align-items:center;gap:0.6rem;padding:0.5rem 1.2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:30px;font-size:0.78rem;font-weight:500;margin-bottom:1.8rem;backdrop-filter:blur(12px);color:var(--light-gray)}
 .hero-badge-dot{width:6px;height:6px;background:var(--primary);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--primary-glow)}50%{opacity:0.6;box-shadow:0 0 0 6px transparent}}
@@ -139,9 +139,10 @@ section{padding:7rem 3rem;position:relative}
 .ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;max-width:1440px;margin:0 auto}
 .ba-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;cursor:none;border:1px solid var(--glass-border);background:var(--dark-3)}
 .ba-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ba-card .ba-before{clip-path:inset(0 50% 0 0);z-index:2}
+.ba-card .ba-before-img{z-index:1}
+.ba-card .ba-after-img{z-index:2;clip-path:inset(0 0 0 50%)}
 .ba-slider-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--primary);cursor:ew-resize;z-index:3;transform:translateX(-50%);box-shadow:0 0 10px var(--primary-glow)}
-.ba-slider-handle::before{content:'⟨ ';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 25px var(--primary-glow);color:#fff;font-size:0.85rem;letter-spacing:0.15em;border:3px solid rgba(255,255,255,0.3)}
+.ba-slider-handle::before{content:'◄ ►';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 0 25px var(--primary-glow);color:#fff;font-size:0.85rem;letter-spacing:1px;border:3px solid rgba(255,255,255,0.3)}
 .ba-label{position:absolute;top:1rem;padding:0.3rem 0.8rem;background:rgba(0,0,0,0.75);border-radius:20px;font-size:0.68rem;font-weight:700;z-index:4;backdrop-filter:blur(8px);letter-spacing:0.1em}
 .ba-label.ba-l-before{left:1rem;color:#ff6b6b}
 .ba-label.ba-l-after{right:1rem;color:#51cf66}
@@ -215,7 +216,7 @@ section{padding:7rem 3rem;position:relative}
 .footer-col a{color:var(--gray);font-size:0.88rem;transition:all 0.3s}
 .footer-col a:hover{color:var(--primary);padding-left:4px}
 .footer-bottom{max-width:1440px;margin:0 auto;padding-top:2rem;border-top:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:var(--gray);font-size:0.82rem}
-.footer-map{margin-top:1.5rem;border-radius:var(--radius-sm);overflow:hidden;height:140px;border:1px solid var(--glass-border)}
+.footer-map{margin-top:1.5rem;border-radius:var(--radius-sm);overflow:hidden;height:300px;border:1px solid var(--glass-border)}
 .footer-map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(0.92) contrast(0.9)}
 
 /* ===== FLOATING ELEMENTS ===== */
@@ -306,7 +307,7 @@ button,input,select,textarea,a{cursor:pointer}
 </button>
 
 <!-- Hero -->
-<section class="hero" id="home">
+<div class="hero" id="home">
 <div class="hero-bg"><img src="https://image.qwenlm.ai/public_source/b2eae338-3d81-4938-84ea-ae43f090f2d3/1fb0072b8-b500-4ad2-ba2e-bb36d570a630.png" alt="Premium garage"></div>
 <div class="hero-vignette"></div>
 <canvas class="hero-canvas" id="heroCanvas"></canvas>
@@ -330,7 +331,7 @@ Book Appointment
 <div class="hero-stat"><div class="hero-stat-num"><span data-count="99">0</span>%</div><div class="hero-stat-label">Satisfaction</div></div>
 </div>
 </div>
-</section>
+</div>
 
 <!-- Services -->
 <section id="services">
@@ -580,7 +581,17 @@ beforeAfterData.forEach((d,i)=>{
 const card=document.createElement('div');
 card.className='ba-card reveal';
 card.style.transitionDelay=(i%3)*0.1+'s';
-card.innerHTML=`<img src="${d.after}" class="ba-after" alt="After ${d.label}" loading="lazy"><img src="${d.before}" class="ba-before" id="ba-b-${i}" alt="Before ${d.label}" loading="lazy"><div class="ba-slider-handle" id="ba-h-${i}"></div><div class="ba-label ba-l-before">BEFORE</div><div class="ba-label ba-l-after">AFTER</div><div class="ba-card-label">${d.label}</div>`;
+// Update rendering: 
+// 1. the Before image is in the back.
+// 2. the After image is layered on top and is clipped dynamically from the left side.
+// 3. Clear explicit bi-directional handle text.
+card.innerHTML=`
+<img src="${d.before}" class="ba-before-img" alt="Before ${d.label}" loading="lazy">
+<img src="${d.after}" class="ba-after-img" id="ba-a-${i}" alt="After ${d.label}" loading="lazy">
+<div class="ba-slider-handle" id="ba-h-${i}"></div>
+<div class="ba-label ba-l-before">BEFORE</div>
+<div class="ba-label ba-l-after">AFTER</div>
+<div class="ba-card-label">${d.label}</div>`;
 baGrid.appendChild(card);
 });
 
@@ -918,7 +929,7 @@ animateHero();
 // ============ BEFORE/AFTER SLIDER LOGIC ============
 document.querySelectorAll('.ba-card').forEach((card,i)=>{
 const handle=document.getElementById(`ba-h-${i}`);
-const beforeImg=document.getElementById(`ba-b-${i}`);
+const afterImg=document.getElementById(`ba-a-${i}`);
 let isDragging=false;
 
 function updateSlider(clientX){
@@ -926,7 +937,7 @@ const rect=card.getBoundingClientRect();
 let pos=((clientX-rect.left)/rect.width)*100;
 pos=Math.max(5,Math.min(95,pos));
 handle.style.left=pos+'%';
-beforeImg.style.clipPath=`inset(0 ${100-pos}% 0 0)`;
+afterImg.style.clipPath=`inset(0 0 0 ${pos}%)`; // Standard wipe effect matching mouse
 }
 
 handle.addEventListener('mousedown',e=>{isDragging=true;e.preventDefault()});
@@ -1120,4 +1131,3 @@ target.scrollIntoView({behavior:'smooth'});
 </script>
 </body>
 </html>
-
